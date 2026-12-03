@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Pincode lookup (110023)",
+    "url": "https://api.niyamitnivesh.in/api/v1/pincode/110023",
+    "method": "GET",
+    "expected_status": [
+      200
+    ],
+    "timeout": 15,
+    "json_check": [
+      {
+        "path": "[0].Status",
+        "equals": "Success"
+      },
+      {
+        "path": "[0].PostOffice",
+        "non_empty_list": true
+      }
+    ]
+  },
+  {
+    "name": "Validator submit (form pre-check)",
+    "url": "https://api.niyamitnivesh.in/api/v1/validator/submit",
+    "method": "POST",
+    "timeout": 15,
+    "body": [
+      {
+        "fieldValue": "ABCDE1234F",
+        "formId": "2",
+        "validations": [
+          {
+            "validationName": "Required",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "fieldValue": "TEST COMPANY PRIVATE LIMITED",
+        "formId": "1",
+        "validations": [
+          {
+            "validationName": "Required",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "fieldValue": "2017-08-31",
+        "formId": "3",
+        "validations": [
+          {
+            "validationName": "Required",
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "expected_status": [
+      200
+    ],
+    "json_check": {
+      "path": "success",
+      "equals": true
+    },
+    "note": "Dummy values only. Observed in the browser: returns 200 {success:true, message:'No validation error! Go ahead.'} even for a wrong date, so it only checks the 'Required' rules; the real PAN check is a different call."
+  }
+]
